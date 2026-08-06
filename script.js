@@ -196,9 +196,62 @@
   };
 
   const showFinalWarning = () => {
+    if (!finalWarning) {
+      return;
+    }
+
+    const lineOne = finalWarning.querySelector('[data-final-step="line-1"]');
+    const lineTwo = finalWarning.querySelector('[data-final-step="line-2"]');
+    const icons = finalWarning.querySelector('[data-final-step="icons"]');
+    const exposure = finalWarning.querySelector('[data-final-step="exposure"]');
+    const actions = finalWarning.querySelector('[data-final-step="actions"]');
+    const finalIcons = [...finalWarning.querySelectorAll(".final-icon")];
+
+    const showStep = (element) => {
+      if (!element) {
+        return;
+      }
+      element.classList.remove("final-step-exit");
+      element.classList.add("final-step-active");
+    };
+
+    const hideStep = (element) => {
+      if (!element) {
+        return;
+      }
+      element.classList.remove("final-step-active");
+      element.classList.add("final-step-exit");
+    };
+
+    const overlayAt = 14200;
+    const lineOneAt = overlayAt + 2400;
+    const lineTwoAt = lineOneAt + 5200;
+    const iconsAt = lineTwoAt + 5200;
+    const exposureAt = iconsAt + 6500;
+    const actionsAt = exposureAt + 6000;
+
     setTimer(() => {
-      finalWarning?.classList.add("visible");
-    }, 14200);
+      finalWarning.classList.add("visible");
+    }, overlayAt);
+
+    setTimer(() => showStep(lineOne), lineOneAt);
+    setTimer(() => hideStep(lineOne), lineOneAt + 3600);
+
+    setTimer(() => showStep(lineTwo), lineTwoAt);
+    setTimer(() => hideStep(lineTwo), lineTwoAt + 3700);
+
+    setTimer(() => showStep(icons), iconsAt);
+    finalIcons.forEach((icon, index) => {
+      const warningDelay = iconsAt + 1200 + index * 560;
+      setTimer(() => icon.classList.add("icon-visible"), iconsAt + 420);
+      setTimer(() => icon.classList.add("icon-warning"), warningDelay);
+    });
+    setTimer(() => hideStep(icons), iconsAt + 5800);
+
+    setTimer(() => showStep(exposure), exposureAt);
+    setTimer(() => hideStep(exposure), exposureAt + 4300);
+
+    setTimer(() => showStep(actions), actionsAt);
   };
 
   const initBackground = () => {
