@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fictional cybersecurity awareness movie prop dashboard. Local-only visual simulation."
+    />
+    <title>Cybersecurity Awareness Prop Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="background-canvas" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="glitch-wash" aria-hidden="true"></div>
+
+    <main class="stage" aria-label="Fictional cybersecurity awareness visualization">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="kicker">Fictional Awareness Simulation</p>
+            <h1>Account Compromise Visualization</h1>
+          </div>
+        </div>
+        <div class="topbar-metrics" aria-label="Simulation status metrics">
+          <span><i class="status-dot critical"></i> Prop Mode</span>
+          <span id="scene-clock">00:00:00</span>
+          <span>Local Only</span>
+        </div>
+      </header>
+
+      <section class="dashboard-grid" aria-label="Cinematic dashboard panels">
+        <article class="panel device-panel" data-reveal="1">
+          <div class="panel-header">
+            <p class="panel-kicker">Incoming Device</p>
+            <h2>New Device Detected</h2>
+          </div>
+          <div class="device-visual" aria-hidden="true">
+            <div class="device-screen">
+              <div class="screen-bar"></div>
+              <div class="screen-grid"></div>
+            </div>
+            <div class="device-stand"></div>
+            <div class="signal-rings"></div>
+          </div>
+          <dl class="spec-list">
+            <div>
+              <dt>Device Name</dt>
+              <dd>DESKTOP-PC</dd>
+            </div>
+            <div>
+              <dt>Operating System</dt>
+              <dd>Windows 11</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd><span class="pill cyan">Connected</span></dd>
+            </div>
+            <div>
+              <dt>Risk Level</dt>
+              <dd><span class="pill danger">Critical</span></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel profile-panel" data-reveal="2">
+          <div class="panel-header">
+            <p class="panel-kicker">Simulated Personal Data</p>
+            <h2>Recovered Profile</h2>
+          </div>
+          <div class="profile-shell">
+            <div class="avatar-ring" aria-hidden="true">
+              <span>AC</span>
+            </div>
+            <div class="profile-copy">
+              <p class="profile-name">Alex Carter</p>
+              <p>alex@example.invalid</p>
+              <p>+63 900 000 0000</p>
+              <p>Fictional City</p>
+              <p>User ID: DEMO-10482</p>
+            </div>
+          </div>
+          <p class="fine-print">All profile values are invented placeholders for film use.</p>
+        </article>
+
+        <article class="panel footprint-panel" data-reveal="3">
+          <div class="panel-header">
+            <p class="panel-kicker">Simulated Digital Footprint</p>
+            <h2>Footprint Index</h2>
+          </div>
+          <div class="footprint-grid" id="footprint-grid" aria-live="polite">
+            <div class="footprint-card" data-delay="0">
+              <span class="card-icon email" aria-hidden="true"></span>
+              <strong>Email Accounts</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="1">
+              <span class="card-icon nodes" aria-hidden="true"></span>
+              <strong>Social Profiles</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="2">
+              <span class="card-icon browser" aria-hidden="true"></span>
+              <strong>Browser Sessions</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="3">
+              <span class="card-icon contacts" aria-hidden="true"></span>
+              <strong>Saved Contacts</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="4">
+              <span class="card-icon cloud" aria-hidden="true"></span>
+              <strong>Cloud Storage</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="5">
+              <span class="card-icon document" aria-hidden="true"></span>
+              <strong>Documents</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="6">
+              <span class="card-icon photo" aria-hidden="true"></span>
+              <strong>Photos</strong>
+              <em>Loading...</em>
+            </div>
+            <div class="footprint-card" data-delay="7">
+              <span class="card-icon apps" aria-hidden="true"></span>
+              <strong>Installed Apps</strong>
+              <em>Loading...</em>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel map-panel" data-reveal="2">
+          <div class="panel-header">
+            <p class="panel-kicker">Global Signal Map</p>
+            <h2>Connection Lattice</h2>
+          </div>
+          <div class="mini-map" aria-hidden="true">
+            <div class="map-grid"></div>
+            <span class="map-node n1"></span>
+            <span class="map-node n2"></span>
+            <span class="map-node n3"></span>
+            <span class="map-node n4"></span>
+            <span class="map-line l1"></span>
+            <span class="map-line l2"></span>
+            <span class="map-line l3"></span>
+          </div>
+        </article>
+
+        <article class="panel timeline-panel" data-reveal="4">
+          <div class="panel-header">
+            <p class="panel-kicker">Fake Activity Timeline</p>
+            <h2>Visualization Sequence</h2>
+          </div>
+          <ol class="timeline" id="timeline">
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Device Connected</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Scanning Browser Data</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Loading Local Profile</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Syncing Saved Sessions</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Collecting Contact List</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Simulating Account Activity</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Simulation Complete</strong>
+                <div class="progress"><span></span></div>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <article class="panel alerts-panel" data-reveal="5">
+          <div class="panel-header">
+            <p class="panel-kicker">Visual Alerts</p>
+            <h2>Incident Theater</h2>
+          </div>
+          <div class="alert-stack" id="alert-stack" aria-live="polite"></div>
+        </article>
+
+        <article class="panel terminal-panel" data-reveal="3">
+          <div class="panel-header">
+            <p class="panel-kicker">Terminal-Style Feed</p>
+            <h2>Fictional Data Stream</h2>
+          </div>
+          <div class="terminal" id="terminal" aria-live="polite"></div>
+        </article>
+
+        <article class="panel hud-panel" data-reveal="1">
+          <div class="panel-header">
+            <p class="panel-kicker">HUD Telemetry</p>
+            <h2>Mirror Index</h2>
+          </div>
+          <div class="hud-cluster" aria-hidden="true">
+            <div class="hud-ring ring-a"></div>
+            <div class="hud-ring ring-b"></div>
+            <div class="hud-ring ring-c"></div>
+            <div class="hud-core">
+              <span id="hud-percent">00</span>
+              <small>%</small>
+            </div>
+          </div>
+          <div class="meter-row">
+            <span>Cache</span>
+            <div class="meter"><i id="meter-cache"></i></div>
+          </div>
+          <div class="meter-row">
+            <span>Sessions</span>
+            <div class="meter"><i id="meter-sessions"></i></div>
+          </div>
+          <div class="meter-row">
+            <span>Profile</span>
+            <div class="meter"><i id="meter-profile"></i></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <section class="final-warning" id="final-warning" aria-live="assertive">
+      <div class="warning-hud" aria-hidden="true"></div>
+      <p class="warning-label">Cybersecurity Awareness</p>
+      <h2>Your personal information should never be given to untrusted websites or applications.</h2>
+      <p>This visualization is a fictional simulation created for cybersecurity education.</p>
+      <strong>Think Before You Click.</strong>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
